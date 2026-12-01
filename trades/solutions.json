@@ -1,0 +1,16 @@
+{
+	"trades-model.cpp":       { "verdict": "model_solution" },
+	"trades-online.cpp":      { "verdict": "time_limit", "except": { "samples": "correct", "small": "correct", "medium": "correct" } },
+	"trades-brute.cpp":       { "verdict": "time_limit", "except": { "samples": "correct", "small": "correct" } },
+	"trades-wqs-linear.cpp":  { "verdict": "time_limit", "except": { "samples": "correct", "small": "correct", "medium": "correct" } },
+	"trades-k1.cpp":          { "verdict": "incorrect",  "except": { "k1": "correct" } },
+	"trades-unlimited.cpp":   { "verdict": "incorrect",  "except": { "unlimited": "correct" } },
+	"trades-smallk.cpp":      { "verdict": "incorrect",  "except": { "samples": "correct", "k1": "correct", "k20": "correct" } },
+	"trades-int-overflow.cpp":{ "verdict": "correct",    "except": { "unlimited": "incorrect", "full": "incorrect" } },
+	"trades-wqs-tie.cpp":     { "verdict": "incorrect",  "except": { "samples": "correct", "unlimited": "correct" } },
+	"trades-offbyone.cpp":    { "verdict": "incorrect" },
+	"trades-greedy-runs.cpp": { "verdict": "failed",     "except": { "samples": "correct", "unlimited": "time_limit", "small": "incorrect", "medium": "incorrect" } },
+	"trades-greedy-repeat.cpp":{ "verdict": "failed",    "except": { "samples": "incorrect", "small": "incorrect" } },
+	"trades-hashmemo1.cpp":   { "verdict": "correct",    "except": { "k20": "time_limit", "full": "time_limit" } },
+	"trades-hashmemo2.cpp":   { "verdict": "correct",    "except": { "k20": "time_limit", "full": "time_limit" } }
+}

@@ -1,0 +1,93 @@
+# gen n q arr V qtype ktype kcap seed
+# gen_antihash n q V P variant kcap seed
+
+@subtask samples
+copy ../public/examples/01.in
+
+@subtask k1
+gen 1 1 rand 10 full one 1 101
+gen 2 5 rand 10 rand one 1 102
+gen 100000 100000 rand 1000000 rand one 1 103
+gen 100000 100000 rand 1000000 wide one 1 104
+gen 100000 100000 walk 1000000 mixed one 1 105
+gen 100000 100000 dips 1000000 wide one 1 106
+gen 100000 100000 small 2 rand one 1 107
+gen 100000 100000 small 3 mixed one 1 108
+gen 100000 100000 dec 1000000 rand one 1 109
+gen 100000 100000 zig 1000000 short one 1 110
+gen 100000 100000 wave 1000000 wide one 1 111
+gen 1000 100000 plat 1000000 rand one 1 112
+gen 100000 100000 inc 1000000 full one 1 113
+
+@subtask unlimited
+gen 1 1 rand 10 full max -1 201
+gen 2 5 rand 10 rand max -1 202
+gen 100000 100000 zig 1000000 full max -1 203
+gen 100000 100000 zig 1000000 wide max -1 204
+gen 100000 100000 rand 1000000 rand max -1 205
+gen 100000 100000 small 2 mixed max -1 206
+gen 100000 100000 walk 1000000 wide max -1 207
+gen 100000 100000 dips 1000000 rand max -1 208
+gen 100000 100000 const 1000000 mixed max -1 209
+
+@subtask small
+@include samples
+gen 1 1 rand 1000000 full rand -1 301
+gen 5 15 rand 5 rand rand -1 302
+gen 10 50 small 2 rand rand -1 303
+gen 200 200 rand 1000000 rand rand -1 304
+gen 200 200 zig 1000000 wide rand -1 305
+gen 200 200 zig 1000000 rand max -1 306
+gen 200 200 walk 1000 mixed mix -1 307
+gen 200 200 dips 1000000 wide mix -1 308
+gen 200 200 small 2 rand rand -1 309
+gen 200 200 small 3 mixed sat -1 310
+gen 200 200 plat 100 rand mix -1 311
+gen 200 200 wave 1000000 wide rand -1 312
+gen 200 200 dec 1000000 rand rand -1 313
+
+@subtask medium
+@include small
+gen 3000 3000 rand 1000000 wide rand -1 401
+gen 3000 3000 zig 1000000 full max -1 402
+gen 3000 3000 zig 1000000 wide rand -1 403
+gen 3000 3000 walk 1000000 mixed mix -1 404
+gen 3000 3000 dips 1000000 wide sat -1 405
+gen 3000 3000 small 2 wide rand -1 406
+gen 3000 3000 wave 1000000 rand mix -1 407
+gen 3000 3000 plat 1000 wide rand -1 408
+gen 3000 3000 rand 1000000 rand rand -1 409
+
+@subtask k20
+@include samples k1
+gen 100000 100000 rand 1000000 rand rand 20 501
+gen 100000 100000 rand 1000000 wide rand 20 502
+gen 100000 100000 zig 1000000 wide max 20 503
+gen 100000 100000 walk 1000000 mixed mix 20 504
+gen 100000 100000 dips 1000000 wide rand 20 505
+gen 100000 100000 small 2 mixed rand 20 506
+gen 100000 100000 wave 1000000 rand sat 20 507
+gen 200 200 zig 1000000 rand max 20 508
+gen_antihash 100000 100000 1000000 85229 1 20 511
+gen_antihash 100000 100000 1000000 172933 1 20 512
+gen_antihash 100000 100000 1000000 107897 1 20 513
+gen_antihash 100000 100000 1000000 85229 2 20 514
+gen_antihash 100000 100000 1000000 172933 2 20 515
+gen_antihash 100000 100000 1000000 107897 2 20 516
+
+@subtask full
+@include unlimited medium k20
+gen 100000 100000 rand 1000000 rand rand -1 601
+gen 100000 100000 rand 1000000 wide rand -1 602
+gen 100000 100000 rand 1000000 mixed mix -1 603
+gen 100000 100000 zig 1000000 rand rand -1 604
+gen 100000 100000 zig 1000000 full rand -1 605
+gen 100000 100000 walk 1000000 wide sat -1 606
+gen 100000 100000 dips 1000000 rand mix -1 607
+gen 100000 100000 small 2 wide rand -1 608
+gen 100000 100000 small 3 rand sat -1 609
+gen 100000 100000 wave 1000000 wide mix -1 610
+gen 100000 100000 plat 1000000 mixed rand -1 611
+gen 100000 100000 inc 1000000 rand rand -1 612
+gen 100000 100000 rand 1000000 pref rand -1 613
+gen 100000 100000 rand 2 full rand -1 614

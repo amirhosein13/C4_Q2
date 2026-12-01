@@ -1,0 +1,148 @@
+tps invoke results (time limit 2.5 s, hard limit 4.5 s), all lines must say 'match with expected'
+
+== trades-model.cpp
+samples             [1/1 tests]    [Correct]             [0/0 pts]      [match with expected]             0-01
+k1                  [13/13 tests]  [Correct]             [8/8 pts]      [match with expected]             1-01
+unlimited           [9/9 tests]    [Correct]             [7/7 pts]      [match with expected]             2-01
+small               [14/14 tests]  [Correct]             [10/10 pts]    [match with expected]             0-01
+medium              [23/23 tests]  [Correct]             [18/18 pts]    [match with expected]             0-01
+k20                 [28/28 tests]  [Correct]             [22/22 pts]    [match with expected]             0-01
+full                [73/73 tests]  [Correct]             [35/35 pts]    [match with expected]             0-01
+100/100 pts
+
+== trades-online.cpp
+samples             [1/1 tests]    [Correct]             [0/0 pts]      [match with expected]             0-01
+k1                  [13/13 tests]  [Time Limit Exceeded] [0/8 pts]      [match with expected]             1-03
+unlimited           [9/9 tests]    [Time Limit Exceeded] [0/7 pts]      [match with expected]             2-05
+small               [14/14 tests]  [Correct]             [10/10 pts]    [match with expected]             0-01
+medium              [23/23 tests]  [Correct]             [18/18 pts]    [match with expected]             0-01
+k20                 [28/28 tests]  [Time Limit Exceeded] [0/22 pts]     [match with expected]             1-03
+full                [73/73 tests]  [Time Limit Exceeded] [0/35 pts]     [match with expected]             1-03
+28/100 pts
+
+== trades-brute.cpp
+samples             [1/1 tests]    [Correct]             [0/0 pts]      [match with expected]             0-01
+k1                  [13/13 tests]  [Time Limit Exceeded] [0/8 pts]      [match with expected]             1-03
+unlimited           [9/9 tests]    [Time Limit Exceeded] [0/7 pts]      [match with expected]             2-03
+small               [14/14 tests]  [Correct]             [10/10 pts]    [match with expected]             0-01
+medium              [23/23 tests]  [Time Limit Exceeded] [0/18 pts]     [match with expected]             4-01
+k20                 [28/28 tests]  [Time Limit Exceeded] [0/22 pts]     [match with expected]             1-03
+full                [73/73 tests]  [Time Limit Exceeded] [0/35 pts]     [match with expected]             1-03
+10/100 pts
+
+== trades-wqs-linear.cpp
+samples             [1/1 tests]    [Correct]             [0/0 pts]      [match with expected]             0-01
+k1                  [13/13 tests]  [Time Limit Exceeded] [0/8 pts]      [match with expected]             1-03
+unlimited           [9/9 tests]    [Time Limit Exceeded] [0/7 pts]      [match with expected]             2-03
+small               [14/14 tests]  [Correct]             [10/10 pts]    [match with expected]             0-01
+medium              [23/23 tests]  [Correct]             [18/18 pts]    [match with expected]             0-01
+k20                 [28/28 tests]  [Time Limit Exceeded] [0/22 pts]     [match with expected]             1-03
+full                [73/73 tests]  [Time Limit Exceeded] [0/35 pts]     [match with expected]             1-03
+28/100 pts
+
+== trades-k1.cpp
+samples             [1/1 tests]    [Wrong Answer]        [0/0 pts]      [match with expected]             0-01
+k1                  [13/13 tests]  [Correct]             [8/8 pts]      [match with expected]             1-01
+unlimited           [9/9 tests]    [Wrong Answer]        [0/7 pts]      [match with expected]             2-03
+small               [14/14 tests]  [Wrong Answer]        [0/10 pts]     [match with expected]             0-01
+medium              [23/23 tests]  [Wrong Answer]        [0/18 pts]     [match with expected]             0-01
+k20                 [28/28 tests]  [Wrong Answer]        [0/22 pts]     [match with expected]             0-01
+full                [73/73 tests]  [Wrong Answer]        [0/35 pts]     [match with expected]             0-01
+8/100 pts
+
+== trades-unlimited.cpp
+samples             [1/1 tests]    [Wrong Answer]        [0/0 pts]      [match with expected]             0-01
+k1                  [13/13 tests]  [Wrong Answer]        [0/8 pts]      [match with expected]             1-03
+unlimited           [9/9 tests]    [Correct]             [7/7 pts]      [match with expected]             2-01
+small               [14/14 tests]  [Wrong Answer]        [0/10 pts]     [match with expected]             0-01
+medium              [23/23 tests]  [Wrong Answer]        [0/18 pts]     [match with expected]             0-01
+k20                 [28/28 tests]  [Wrong Answer]        [0/22 pts]     [match with expected]             0-01
+full                [73/73 tests]  [Wrong Answer]        [0/35 pts]     [match with expected]             0-01
+7/100 pts
+
+== trades-smallk.cpp
+samples             [1/1 tests]    [Correct]             [0/0 pts]      [match with expected]             0-01
+k1                  [13/13 tests]  [Correct]             [8/8 pts]      [match with expected]             1-01
+unlimited           [9/9 tests]    [Wrong Answer]        [0/7 pts]      [match with expected]             2-03
+small               [14/14 tests]  [Wrong Answer]        [0/10 pts]     [match with expected]             3-04
+medium              [23/23 tests]  [Wrong Answer]        [0/18 pts]     [match with expected]             3-04
+k20                 [28/28 tests]  [Correct]             [22/22 pts]    [match with expected]             0-01
+full                [73/73 tests]  [Wrong Answer]        [0/35 pts]     [match with expected]             2-03
+30/100 pts
+
+== trades-int-overflow.cpp
+samples             [1/1 tests]    [Correct]             [0/0 pts]      [match with expected]             0-01
+k1                  [13/13 tests]  [Correct]             [8/8 pts]      [match with expected]             1-01
+unlimited           [9/9 tests]    [Wrong Answer]        [0/7 pts]      [match with expected]             2-03
+small               [14/14 tests]  [Correct]             [10/10 pts]    [match with expected]             0-01
+medium              [23/23 tests]  [Correct]             [18/18 pts]    [match with expected]             0-01
+k20                 [28/28 tests]  [Correct]             [22/22 pts]    [match with expected]             0-01
+full                [73/73 tests]  [Wrong Answer]        [0/35 pts]     [match with expected]             2-03
+58/100 pts
+
+== trades-wqs-tie.cpp
+samples             [1/1 tests]    [Correct]             [0/0 pts]      [match with expected]             0-01
+k1                  [13/13 tests]  [Wrong Answer]        [0/8 pts]      [match with expected]             1-07
+unlimited           [9/9 tests]    [Correct]             [7/7 pts]      [match with expected]             2-01
+small               [14/14 tests]  [Wrong Answer]        [0/10 pts]     [match with expected]             3-03
+medium              [23/23 tests]  [Wrong Answer]        [0/18 pts]     [match with expected]             3-03
+k20                 [28/28 tests]  [Wrong Answer]        [0/22 pts]     [match with expected]             1-07
+full                [73/73 tests]  [Wrong Answer]        [0/35 pts]     [match with expected]             1-07
+7/100 pts
+
+== trades-offbyone.cpp
+samples             [1/1 tests]    [Wrong Answer]        [0/0 pts]      [match with expected]             0-01
+k1                  [13/13 tests]  [Wrong Answer]        [0/8 pts]      [match with expected]             1-02
+unlimited           [9/9 tests]    [Wrong Answer]        [0/7 pts]      [match with expected]             2-03
+small               [14/14 tests]  [Wrong Answer]        [0/10 pts]     [match with expected]             0-01
+medium              [23/23 tests]  [Wrong Answer]        [0/18 pts]     [match with expected]             0-01
+k20                 [28/28 tests]  [Wrong Answer]        [0/22 pts]     [match with expected]             0-01
+full                [73/73 tests]  [Wrong Answer]        [0/35 pts]     [match with expected]             0-01
+0/100 pts
+
+== trades-greedy-runs.cpp
+samples             [1/1 tests]    [Correct]             [0/0 pts]      [match with expected]             0-01
+k1                  [13/13 tests]  [Time Limit Exceeded] [0/8 pts]      [match with expected]             1-03
+unlimited           [9/9 tests]    [Time Limit Exceeded] [0/7 pts]      [match with expected]             2-03
+small               [14/14 tests]  [Wrong Answer]        [0/10 pts]     [match with expected]             3-04
+medium              [23/23 tests]  [Wrong Answer]        [0/18 pts]     [match with expected]             3-04
+k20                 [28/28 tests]  [Time Limit Exceeded] [0/22 pts]     [match with expected]             1-03
+full                [73/73 tests]  [Time Limit Exceeded] [0/35 pts]     [match with expected]             1-03
+0/100 pts
+
+== trades-greedy-repeat.cpp
+samples             [1/1 tests]    [Wrong Answer]        [0/0 pts]      [match with expected]             0-01
+k1                  [13/13 tests]  [Time Limit Exceeded] [0/8 pts]      [match with expected]             1-04
+unlimited           [9/9 tests]    [Time Limit Exceeded] [0/7 pts]      [match with expected]             2-03
+small               [14/14 tests]  [Wrong Answer]        [0/10 pts]     [match with expected]             0-01
+medium              [23/23 tests]  [Wrong Answer]        [0/18 pts]     [match with expected]             0-01
+k20                 [28/28 tests]  [Wrong Answer]        [0/22 pts]     [match with expected]             0-01
+full                [73/73 tests]  [Wrong Answer]        [0/35 pts]     [match with expected]             0-01
+0/100 pts
+
+== trades-hashmemo1.cpp
+samples             [1/1 tests]    [Correct]             [0/0 pts]      [match with expected]             0-01
+k1                  [13/13 tests]  [Correct]             [8/8 pts]      [match with expected]             1-01
+unlimited           [9/9 tests]    [Correct]             [7/7 pts]      [match with expected]             2-01
+small               [14/14 tests]  [Correct]             [10/10 pts]    [match with expected]             0-01
+medium              [23/23 tests]  [Correct]             [18/18 pts]    [match with expected]             0-01
+k20                 [28/28 tests]  [Time Limit Exceeded] [0/22 pts]     [match with expected]             5-09
+full                [73/73 tests]  [Time Limit Exceeded] [0/35 pts]     [match with expected]             5-09
+43/100 pts
+
+== trades-hashmemo2.cpp
+samples             [1/1 tests]    [Correct]             [0/0 pts]      [match with expected]             0-01
+k1                  [13/13 tests]  [Correct]             [8/8 pts]      [match with expected]             1-01
+unlimited           [9/9 tests]    [Correct]             [7/7 pts]      [match with expected]             2-01
+small               [14/14 tests]  [Correct]             [10/10 pts]    [match with expected]             0-01
+medium              [23/23 tests]  [Correct]             [18/18 pts]    [match with expected]             0-01
+k20                 [28/28 tests]  [Time Limit Exceeded] [0/22 pts]     [match with expected]             5-12
+full                [73/73 tests]  [Time Limit Exceeded] [0/35 pts]     [match with expected]             5-12
+43/100 pts
+
+== model running times (top 5)
+5-09                sol[OK]    1.302     check[OK]        1  [Correct]             
+5-05                sol[OK]    1.260     check[OK]        1  [Correct]             
+5-10                sol[OK]    1.259     check[OK]        1  [Correct]             
+6-01                sol[OK]    1.230     check[OK]        1  [Correct]             
+5-07                sol[OK]    1.230     check[OK]        1  [Correct]             

@@ -1,0 +1,13 @@
+{
+    "name": "trades",
+    "code": "trades",
+    "title": "Best Trades Again",
+    "type": "Batch",
+    "has_grader": true,
+    "java_enabled": false,
+    "python_enabled": false,
+    "time_limit": 2.5,
+    "memory_limit": 512,
+    "description": "Range k-transaction stock profit queries",
+    "has_checker": false
+}

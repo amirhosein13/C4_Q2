@@ -1,0 +1,13 @@
+@font-face { font-family: "Vazirmatn"; src: url("assets/Vazirmatn/Vazirmatn-Regular.ttf"); font-weight: normal; }
+@font-face { font-family: "Vazirmatn"; src: url("assets/Vazirmatn/Vazirmatn-Bold.ttf"); font-weight: bold; }
+@page { size: A4; margin: 18mm 16mm; }
+body { font-family: "Vazirmatn", "DejaVu Sans", sans-serif; font-size: 11pt; line-height: 1.55; color: #111; background: #fff; }
+h1 { text-align: center; border-bottom: 2px solid #333; padding-bottom: 6px; margin-top: 0; }
+h2 { border-bottom: 1px solid #aaa; padding-bottom: 2px; margin-top: 1.3em; }
+pre, code { font-family: "DejaVu Sans Mono", monospace; font-size: 9.5pt; direction: ltr; unicode-bidi: embed; }
+pre { background: #f4f4f4; border: 1px solid #ddd; padding: 6px 10px; text-align: left; }
+table { border-collapse: collapse; margin: 0.6em auto; }
+th, td { border: 1px solid #888; padding: 4px 12px; }
+th { background: #eee; }
+math { direction: ltr; }
+.meta { text-align: center; color: #444; margin-bottom: 1em; }
