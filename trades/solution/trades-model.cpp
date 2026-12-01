@@ -6,7 +6,7 @@ typedef long long ll;
 struct F{int off,lo,sz;};
 static vector<ll> pool,t1,t2,t3;
 static vector<array<F,4>> fn;
-static vector<int> lc,rc;
+static vector<int> lc,rc,cid,len_;
 static int nn;
 const ll M=1<<18;
 struct alignas(64) Nd{int off[4],lo[4],sz[4],p[4];};
@@ -21,7 +21,7 @@ static void mink(const F&x,const F&y,vector<ll>&o,int&lo){
 }
 static F add(const vector<ll>&v,int lo){F f{(int)pool.size(),lo,(int)v.size()};pool.insert(pool.end(),v.begin(),v.end());return f;}
 static int build(int l,int r,const vector<int>&a){
-	int v=nn++;fn.push_back({});lc.push_back(-1);rc.push_back(-1);
+	int v=nn++;fn.push_back({});lc.push_back(-1);rc.push_back(-1);len_.push_back(r-l+1);
 	if(l==r){
 		fn[v][0]=add({0},0);fn[v][1]=add({-a[l]},1);fn[v][2]=add({a[l]},0);fn[v][3]=add({0,0},0);
 		return v;
@@ -43,7 +43,7 @@ static int qs;
 static void dec(int v,int l,int r,int ql,int qr,vector<array<int,2>>&o){
 	if(qr<l||r<ql)return;
 	if(ql<=l&&r<=qr){
-		if(r-l+1>=B)o.push_back({-v-1,0});
+		if(r-l+1>=B)o.push_back({-cid[v]-1,0});
 		else if((int)o.size()>qs&&o.back()[0]>=0&&o.back()[1]==l-1)o.back()[1]=r;
 		else o.push_back({l,r});
 		return;
@@ -53,6 +53,11 @@ static void dec(int v,int l,int r,int ql,int qr,vector<array<int,2>>&o){
 vector<long long> max_profits(vector<int> A,vector<int> L,vector<int> R,vector<int> K){
 	int n=A.size(),q=L.size();
 	pool.reserve((size_t)n*40);build(0,n-1,A);
+	int nb=0;cid.assign(nn,-1);vector<ll> pl;
+	for(int v=0;v<nn;v++)if(len_[v]>=B)cid[v]=nb++;
+	nd.resize(nb);
+	for(int v=0;v<nn;v++)if(cid[v]>=0)for(int s=0;s<4;s++){Nd&d=nd[cid[v]];const F&f=fn[v][s];d.off[s]=pl.size();d.lo[s]=f.lo;d.sz[s]=f.sz;pl.insert(pl.end(),pool.begin()+f.off,pool.begin()+f.off+f.sz);}
+	pool.swap(pl);vector<ll>().swap(pl);
 	vector<int> st(q+1,0);vector<array<int,2>> nodes;
 	for(int i=0;i<q;i++){qs=nodes.size();dec(0,0,n-1,L[i],R[i],nodes);st[i+1]=nodes.size();}
 	vector<int> lo(q,0),hi(q,1000000),ord,rs(n,0);vector<ll> ans(q,0),ps(n,0);
@@ -61,7 +66,6 @@ vector<long long> max_profits(vector<int> A,vector<int> L,vector<int> R,vector<i
 		int l=L[i],r=R[i],c=l<r?rs[r]-rs[l]+(l>0&&A[l+1]>A[l]&&A[l]>A[l-1]):0;
 		if(K[i]>=c)ans[i]=ps[r]-ps[l],lo[i]=hi[i];
 	}
-	nd.resize(nn);for(int v=0;v<nn;v++)for(int s=0;s<4;s++)nd[v].off[s]=fn[v][s].off,nd[v].lo[s]=fn[v][s].lo,nd[v].sz[s]=fn[v][s].sz;
 	while(1){
 		ord.clear();
 		for(int i=0;i<q;i++)if(K[i]>0&&lo[i]<hi[i])ord.push_back(i);

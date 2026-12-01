@@ -55,7 +55,7 @@ with zipfile.ZipFile(os.path.join(U, 'attachments', 'trades.zip'), 'w', zipfile.
     for k, v in att.items():
         shutil.copy(os.path.join(pub, v), os.path.join(U, 'attachments', k)); z.write(os.path.join(pub, v), 'trades/' + k)
 os.makedirs(os.path.join(U, 'sanity'))
-for nm in ['model','int-overflow','hashmemo1','smallk','wqs-linear','brute','k1','unlimited','wqs-tie','offbyone']:
+for nm in ['model','online','int-overflow','hashmemo1','smallk','wqs-linear','brute','k1','unlimited','wqs-tie','offbyone']:
     shutil.copy(os.path.join(T, 'solution', 'trades-%s.cpp' % nm), os.path.join(U, 'sanity', nm + '.cpp'))
 pj = json.load(open(os.path.join(T, 'problem.json')))
 tl, ml = pj['time_limit'], pj['memory_limit']
