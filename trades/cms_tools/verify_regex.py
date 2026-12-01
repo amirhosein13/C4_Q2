@@ -21,5 +21,12 @@ for (score, rx), (name, exp) in zip(params, expected):
     if got != sorted(exp): ok = False
     print('%s %-10s %3d pts  %-36s matches %2d tests (expected %2d)' % (status, name, score, rx, len(got), len(exp)))
 print('total tests in zip: %d' % len(ins))
+pdir = os.path.join(up, 'tests_parts')
+if os.path.isdir(pdir):
+    pn = []
+    for f in sorted(os.listdir(pdir)): pn += zipfile.ZipFile(os.path.join(pdir, f)).namelist()
+    same = sorted(pn) == sorted(names) and len(pn) == len(set(pn))
+    print('tests_parts/*.zip together contain exactly the files of tests.zip:', same)
+    ok &= same
 print('ALL GOOD' if ok else 'PROBLEMS FOUND')
 sys.exit(0 if ok else 1)

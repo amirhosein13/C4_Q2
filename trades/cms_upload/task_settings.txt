@@ -28,7 +28,7 @@ Dataset ("Active dataset")
   Score type                   : GroupMin
   Score type parameters        : [[0, "^(00)-[0-9]+$"], [8, "^(01)-[0-9]+$"], [7, "^(02)-[0-9]+$"], [10, "^(00|03)-[0-9]+$"], [18, "^(00|03|04)-[0-9]+$"], [22, "^(00|01|05)-[0-9]+$"], [35, "^(00|01|02|03|04|05|06)-[0-9]+$"]]
   Testcases                    : tests.zip, input template "*.in", output template "*.out"
-                                 -> 73 testcases, codenames like 01-03; mark all as public
+                                 -> 71 testcases, codenames like 01-03; mark all as public
 
 Raw TPS-style parameter summary
   task_type_parameters         : ["grader", ["", ""], "diff"]

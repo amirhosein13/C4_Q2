@@ -4,7 +4,7 @@
 * Interface (IOI style, Batch + grader): `std::vector<long long> max_profits(A, L, R, K)` in `trades.cpp`, header `trades.h`.
 * Limits: **2.5 s**, **512 MB**. n, q ≤ 1e5, 1 ≤ A[i] ≤ 1e6, 0 ≤ K ≤ ⌊len/2⌋ (from the original statement).
 * Checker: none. The answer is a unique integer, so CMS's whitespace-insensitive *white diff* is used.
-* CMS (admin-panel only) package: `cms_upload/`, guide: `CMS_UPLOAD_GUIDE.md` (Persian).
+* CMS (admin-panel only) package: `cms_upload/` (tests as one `tests.zip` or as small `tests_parts/*.zip`), guide: `CMS_UPLOAD_GUIDE.md` (Persian).
 
 ## Intended solution
 
@@ -29,7 +29,7 @@ monotone pointer into its slope array, so a node is evaluated in amortised O(1).
 Small pieces (< 32 elements) at the ends of a range are handled with a direct 2-state DP, and queries with
 k ≥ (number of increasing runs) are answered from prefix sums of positive differences.
 
-Complexity: `O(n log n + (n log n + q log n) · log V)`; ~1.3 s worst case here.
+Complexity: `O(n log n + (n log n + q log n) · log V)`; ~1.1 s worst case here.
 
 ## Subtasks
 
@@ -68,11 +68,12 @@ Inclusions (IOI convention): 3 ⊇ {0}; 4 ⊇ {0, 3}; 5 ⊇ {0, 1}; 6 ⊇ everyt
 
 `gen/gen.cpp` (arrays: rand, zig, small, inc, dec, const, walk, dips, plat, wave; queries: rand, wide, full, short,
 mixed, pref; k: rand, max, one, sat, mix, with optional cap) and `gen/gen_antihash.cpp`.
-73 tests. Special tests:
+71 tests (≈34 MB raw, 14 MB zipped). Only 5 regular tests are max-size (n=q=10^5: 1-04, 2-07, 5-02, 6-01, 6-02, the wide/random ones
+that separate the model from the slow solutions); the rest use n=q≤10^4 to keep the CMS upload small. Special tests:
 
-* **anti-hash** (subtask 5): all queries distinct and their keys `(L<<40)|(R<<20)|K` resp. `(L(n+1)+R)(n+1)+K`
-  are multiples of the libstdc++ `unordered_map` bucket primes 85229, 172933 (GCC ≥ 12) and 107897 (older GCC).
-* **overflow / "trivial modulus"**: zig-zag 1 / 10^6 arrays give answers ≈ 5·10^10 > 2^32 > 10^9+7, so 32-bit or
+* **anti-hash** (subtask 5, 4 tests, n=5·10^4, q=10^5): all queries distinct and their keys `(L<<40)|(R<<20)|K` resp.
+  `(L(n+1)+R)(n+1)+K` are multiples of the libstdc++ `unordered_map` bucket primes 85229 (recent GCC) and 107897 (older GCC).
+* **overflow / "trivial modulus"**: zig-zag 1 / 10^6 arrays give answers ≈ 5·10^9 > 2^32 > 10^9+7, so 32-bit or
   modded answers fail.
 * **ties** (values in {1,2,3}): kill the classic Aliens-trick tie bug.
 * **dips**: rising trends with small dips kill run-based greedies; **wide** queries maximise work for slow solutions.

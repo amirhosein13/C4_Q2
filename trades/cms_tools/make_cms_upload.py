@@ -14,10 +14,27 @@ for line in open(os.path.join(T, 'tests', 'mapping')):
 def cms_name(t):  # "3-07" -> "03-07"
     a, b = t.split('-'); return '%02d-%02d' % (int(a), int(b))
 alltests = sorted({t for v in mp.values() for t in v}, key=cms_name)
-with zipfile.ZipFile(os.path.join(U, 'tests.zip'), 'w', zipfile.ZIP_DEFLATED) as z:
+ZK = dict(compression=zipfile.ZIP_DEFLATED, compresslevel=9)
+with zipfile.ZipFile(os.path.join(U, 'tests.zip'), 'w', **ZK) as z:
     for t in alltests:
         z.write(os.path.join(T, 'tests', t + '.in'), cms_name(t) + '.in')
         z.write(os.path.join(T, 'tests', t + '.out'), cms_name(t) + '.out')
+# the same tests split into small archives (~2.5 MB each) for slow connections
+PART = 2_500_000
+os.makedirs(os.path.join(U, 'tests_parts'))
+parts, cur, cursz = [], [], 0
+for t in alltests:
+    sz = os.path.getsize(os.path.join(T, 'tests', t + '.in')) + os.path.getsize(os.path.join(T, 'tests', t + '.out'))
+    if cur and cursz + sz * 0.45 > PART: parts.append(cur); cur, cursz = [], 0
+    cur.append(t); cursz += sz * 0.45
+if cur: parts.append(cur)
+for i, pt in enumerate(parts, 1):
+    nm = os.path.join(U, 'tests_parts', 'tests_part%02d.zip' % i)
+    with zipfile.ZipFile(nm, 'w', **ZK) as z:
+        for t in pt:
+            z.write(os.path.join(T, 'tests', t + '.in'), cms_name(t) + '.in')
+            z.write(os.path.join(T, 'tests', t + '.out'), cms_name(t) + '.out')
+    print('%s: %2d tests %s..%s %.1f MB' % (os.path.basename(nm), len(pt), cms_name(pt[0]), cms_name(pt[-1]), os.path.getsize(nm) / 1e6))
 params, expected = [], []
 for s in order:
     names = [cms_name(t) for t in mp[s]]
